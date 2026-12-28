@@ -1,4 +1,6 @@
+
 from fastapi import APIRouter, Response, status
+from fastapi.responses import RedirectResponse
 
 from app.database.mongodb import mongodb
 
@@ -6,8 +8,8 @@ router = APIRouter()
 
 
 @router.get("/")
-async def root() -> dict[str, str]:
-    return {"service": "Twiggy Genie", "status": "running"}
+async def root() -> RedirectResponse:
+    return RedirectResponse(url="/app/", status_code=302)
 
 
 @router.get("/health")
