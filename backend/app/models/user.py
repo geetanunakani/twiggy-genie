@@ -14,9 +14,22 @@ KNOWN_CITIES = {c.lower(): c for c in
                 ("Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune")}
 KNOWN_CITIES["bangalore"] = "Bengaluru"
 ALLERGEN_ALIASES = {
-    "peanuts": ["peanut"], "tree nut": ["tree_nut"], "tree nuts": ["tree_nut"],
-    "tree_nuts": ["tree_nut"], "eggs": ["egg"], "milk": ["dairy"],
-    "soya": ["soy"], "wheat": ["gluten"],
+    "peanuts": ["peanut"],
+    "tree nut": ["tree_nut"],
+    "tree nuts": ["tree_nut"],
+    "tree_nuts": ["tree_nut"],
+    "eggs": ["egg"],
+    "milk": ["dairy"],
+    "soya": ["soy"],
+    "wheat": ["gluten"],
+
+    # Shellfish aliases
+    "prawn": ["shellfish"],
+    "prawns": ["shellfish"],
+    "shrimp": ["shellfish"],
+    "crab": ["shellfish"],
+    "lobster": ["shellfish"],
+
     # Ambiguous, so exclude both.
     "nuts": ["peanut", "tree_nut"],
 }
