@@ -43,7 +43,13 @@ async def chat(
         )
 
     # Never build this from the Host header: the user's token is sent to it.
-    mcp_url = f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
+    mcp_url = os.getenv("MCP_SERVER_URL")
+
+    if not mcp_url:
+      raise HTTPException(
+        status_code=503,
+        detail="MCP server URL is not configured",
+      )
     now = time.monotonic()
     recent = [t for t in calls.get(current_user["_id"], []) if now - t < 60]
     if len(recent) >= 10:
